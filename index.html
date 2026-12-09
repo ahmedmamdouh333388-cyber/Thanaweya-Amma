@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>KING PHANTOM</title>
+<style>
+:root{--gold:#e7b84f;--muted:#858585;--white:#f2f2f2}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background:
+radial-gradient(ellipse at 50% 42%,#444 0,transparent 38%),
+linear-gradient(135deg,transparent 48%,#202020 49%,transparent 53%),
+repeating-linear-gradient(0deg,transparent 0 5px,#171717 6px,#101010 7px)}
+.top{height:68px;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;background:#050505;border-bottom:1px solid #1b1b1b;position:relative}
+.brand-small{font-size:19px;letter-spacing:1px;font-weight:800}.sub{font-size:12px;color:#999;margin-top:3px;direction:ltr;text-align:right}
+.menu{font-size:25px;color:#ddd}
+.notice{position:relative;background:#17130a;color:#e9d29a;text-align:center;padding:16px 12px;border-bottom:7px dashed #b48b3a;font-size:15px}
+.notice b{display:inline-grid;place-items:center;background:#e9b94f;color:#17120a;width:28px;height:28px;margin-left:10px}
+.lang{position:relative;display:flex;justify-content:flex-start;padding:24px 7%;color:#ddd;font-weight:bold}
+.lang button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+main{position:relative;max-width:620px;margin:0 auto;padding:28px 6% 65px;text-align:center}
+.ghost{width:min(235px,62vw);height:auto;margin:16px auto 20px;display:block;filter:drop-shadow(0 18px 18px #000)}
+h1{font-size:clamp(40px,10vw,70px);letter-spacing:9px;margin:10px 0 22px;font-weight:1000;text-shadow:0 9px 0 #171717}
+.tagline{color:#777;font-size:16px;font-weight:bold;margin:0 0 34px}
+.label{display:flex;align-items:center;gap:9px;color:#aaa;text-align:right;margin:0 0 13px;font-size:15px}
+.entry{display:flex;align-items:center;gap:10px;border:3px solid #777;padding:10px 12px;background:#101012;min-height:76px;clip-path:polygon(3% 0,100% 0,100% 85%,97% 100%,0 100%,0 15%)}
+.entry input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font-size:clamp(15px,4vw,22px);font-weight:bold;letter-spacing:2px;text-align:left}
+.entry input::placeholder{color:#4e4e54}
+.paste{background:#1d1d21;border:0;color:#ddd;padding:14px 16px;font-weight:bold;font-size:15px;cursor:pointer;border-radius:3px}
+.open{width:100%;margin-top:25px;padding:22px 12px;border:0;background:#eee;color:#090909;font-size:25px;font-weight:900;cursor:pointer;clip-path:polygon(3% 0,100% 0,100% 86%,97% 100%,0 100%,0 14%);transition:.2s}
+.open:active{transform:scale(.985)}
+.help{color:#aaa;font-size:16px;margin:30px 0 10px}.small{color:#666;font-size:14px}
+#result{min-height:24px;margin-top:18px;color:#e7b84f;font-size:14px}
+footer{height:20px}
+@media(min-width:700px){main{padding-top:38px}.notice{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="brand-small">KING PHANTOM</div><div class="sub">kingphantom.demo</div></div>
+  <div class="menu" aria-hidden="true">⋮</div>
+</header>
+<div class="notice"><b>!</b><span id="notice">نسخة تجريبية — لا تدخل أي مفتاح حقيقي.</span></div>
+<div class="lang"><button id="langBtn" type="button">عربي　◎</button></div>
+<main>
+<svg class="ghost" viewBox="0 0 300 330" role="img" aria-label="شعار شبح هندسي">
+<path fill="#eee" d="M150 5C67 5 24 62 24 143v160l39-34 35 35 37-34 35 34 36-34 39 34 31-34 31 33V143C276 62 233 5 150 5Z"/>
+<path fill="#333" d="m65 115 68 18-8 48-38 13-36-24-5-22zm170 0-68 18 8 48 38 13 36-24 5-22z"/>
+<path fill="#444" d="m150 181-18 34 18-8 18 8z"/>
+<path d="m105 235 22 17 23-19 23 19 22-17" fill="none" stroke="#333" stroke-width="9" stroke-linejoin="miter"/>
+</svg>
+<h1 id="title">KING PHANTOM</h1>
+<p class="tagline" id="tagline">واجهة تجريبية مستقلة — لا حساب ولا كلمة مرور</p>
+<div class="label"><span>■</span><span id="keyLabel">مفتاح تجريبي</span></div>
+<div class="entry">
+<button class="paste" id="pasteBtn" type="button">لصق</button>
+<input id="key" autocomplete="off" spellcheck="false" placeholder="DEMO-XXXX-XXXX" aria-label="Demo key">
+</div>
+<button class="open" id="openBtn" type="button">فتح</button>
+<div id="result" role="status" aria-live="polite"></div>
+<p class="help" id="help">هذه صفحة عرض تجريبية فقط.</p>
+<p class="small" id="small">المفتاح المكتوب لا يُرسل أو يُحفظ في أي مكان.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let english=false;
+$('langBtn').addEventListener('click',()=>{
+ english=!english;document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';
+ $('langBtn').textContent=english?'English　◎':'عربي　◎';
+ $('notice').textContent=english?'Demo version — never enter a real access key.':'نسخة تجريبية — لا تدخل أي مفتاح حقيقي.';
+ $('tagline').textContent=english?'Standalone demo interface — no account or password':'واجهة تجريبية مستقلة — لا حساب ولا كلمة مرور';
+ $('keyLabel').textContent=english?'Demo key':'مفتاح تجريبي';
+ $('pasteBtn').textContent=english?'Paste':'لصق';$('openBtn').textContent=english?'Open':'فتح';
+ $('help').textContent=english?'This is a visual demo page only.':'هذه صفحة عرض تجريبية فقط.';
+ $('small').textContent=english?'The entered text is not sent or stored anywhere.':'المفتاح المكتوب لا يُرسل أو يُحفظ في أي مكان.';
+ $('key').placeholder=english?'DEMO-XXXX-XXXX':'DEMO-XXXX-XXXX';
+ $('result').textContent='';
+});
+$('pasteBtn').addEventListener('click',async()=>{
+ try{$('key').value=await navigator.clipboard.readText();$('result').textContent=english?'Pasted from clipboard.':'تم اللصق.'}
+ catch{$('result').textContent=english?'Clipboard permission is unavailable; paste manually.':'تعذر الوصول للحافظة؛ الصق يدويًا.'}
+});
+$('openBtn').addEventListener('click',()=>{
+ const v=$('key').value.trim();
+ $('result').textContent=!v?(english?'Enter a demo code first.':'اكتب رمزًا تجريبيًا أولاً.')
+ :(/^DEMO-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(v)?(english?'Demo code accepted — preview only.':'تم قبول الرمز التجريبي — عرض فقط.'): (english?'Invalid demo format. Use DEMO-XXXX-XXXX.':'صيغة غير صحيحة. استخدم DEMO-XXXX-XXXX.'));
+});
+</script>
+</body></html>
