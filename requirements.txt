@@ -1,0 +1,7 @@
+torch>=2.1.0
+transformers>=4.38.0
+accelerate>=0.26.0
+bitsandbytes>=0.42.0; platform_system != "Darwin" or platform_machine != "arm64"
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+huggingface_hub>=0.20.0
